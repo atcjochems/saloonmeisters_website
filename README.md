@@ -87,8 +87,21 @@ Edit the HTML in `src/pages/index.astro` to:
 
 The site is configured to deploy to `saloonmeisters.com` via GitHub Pages.
 
-1. Push to main branch
-2. GitHub Actions will automatically build and deploy
+1. In the repository's **Settings > Pages**, choose **GitHub Actions** as the
+   source and save `saloonmeisters.com` as the custom domain. GitHub recommends
+   [verifying the domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages)
+   first.
+2. After saving the domain on GitHub, configure DNS at Hostpoint:
+   - Replace the apex (`@`) A records with `185.199.108.153`,
+     `185.199.109.153`, `185.199.110.153`, and `185.199.111.153`.
+   - Remove any old apex AAAA records, or replace them with GitHub Pages' four
+     [IPv6 addresses](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site#configuring-an-apex-domain).
+   - Replace existing `www` A, AAAA, or CNAME records with a CNAME pointing
+     `www` to `atcjochems.github.io`.
+   - Leave unrelated records, such as mail records, unchanged.
+3. Push to `main` to build and deploy. Once DNS propagates and GitHub provisions
+   the certificate, enable **Enforce HTTPS** in Pages settings. DNS and HTTPS
+   provisioning can take up to 24 hours.
 
 ## 🔗 Links to Update
 
