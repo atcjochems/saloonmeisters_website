@@ -7,6 +7,21 @@ import icon1 from '../images/icon_1.png';
 import icon2 from '../images/icon_2.png';
 import icon3 from '../images/icon_3.png';
 import icon4 from '../images/icon_4.png';
+import screenshot1 from '../images/screenshots/saloonmeisters_promo_20261217_193506.png';
+import screenshot2 from '../images/screenshots/saloonmeisters_promo_20261217_193507.png';
+import screenshot3 from '../images/screenshots/saloonmeisters_promo_20261217_193508.png';
+import screenshot4 from '../images/screenshots/saloonmeisters_promo_20261217_193509.png';
+import screenshot5 from '../images/screenshots/saloonmeisters_promo_20261217_193532.png';
+import screenshot6 from '../images/screenshots/saloonmeisters_promo_20261217_193705.png';
+
+const screenshots = [
+  { src: screenshot1.src, alt: 'SaloonMeisters gameplay screenshot 1' },
+  { src: screenshot2.src, alt: 'SaloonMeisters gameplay screenshot 2' },
+  { src: screenshot3.src, alt: 'SaloonMeisters gameplay screenshot 3' },
+  { src: screenshot4.src, alt: 'SaloonMeisters gameplay screenshot 4' },
+  { src: screenshot5.src, alt: 'SaloonMeisters gameplay screenshot 5' },
+  { src: screenshot6.src, alt: 'SaloonMeisters gameplay screenshot 6' },
+];
 ---
 
 <Layout title="SaloonMeisters">
@@ -69,14 +84,44 @@ import icon4 from '../images/icon_4.png';
     <section id="gallery" class="gallery">
       <h2>Gallery</h2>
       <div class="gallery-grid">
-        <div class="gallery-item placeholder">Screenshot 1</div>
-        <div class="gallery-item placeholder">Screenshot 2</div>
-        <div class="gallery-item placeholder">Screenshot 3</div>
-        <div class="gallery-item placeholder">Screenshot 4</div>
-        <div class="gallery-item placeholder">Screenshot 5</div>
-        <div class="gallery-item placeholder">Screenshot 6</div>
+        {screenshots.map((screenshot, index) => (
+          <button
+            class="gallery-item"
+            type="button"
+            data-gallery-index={index}
+            aria-label={`Zoom ${screenshot.alt}`}
+          >
+            <img src={screenshot.src} alt={screenshot.alt} loading="lazy" />
+          </button>
+        ))}
       </div>
+      <dialog class="gallery-dialog" aria-label="Gallery image">
+        <button class="gallery-dialog-close" type="button" aria-label="Close zoomed image">&times;</button>
+        <img class="gallery-dialog-image" src="" alt="" />
+      </dialog>
     </section>
+
+    <script>
+      const dialog = document.querySelector('.gallery-dialog');
+      const dialogImage = dialog?.querySelector('.gallery-dialog-image');
+      const closeButton = dialog?.querySelector('.gallery-dialog-close');
+
+      document.querySelectorAll('.gallery-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          const image = item.querySelector('img');
+          if (!dialog || !dialogImage || !image) return;
+
+          dialogImage.src = image.currentSrc || image.src;
+          dialogImage.alt = image.alt;
+          dialog.showModal();
+        });
+      });
+
+      closeButton?.addEventListener('click', () => dialog?.close());
+      dialog?.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    </script>
 
     <section id="faq" class="faq">
       <h2>Frequently Asked Questions</h2>
