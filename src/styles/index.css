@@ -47,9 +47,9 @@ body {
 .logo img {
   display: block;
   width: 140px;
-  height: 56px;
+  height: 64px;
   object-fit: cover;
-  object-position: center 57%;
+  object-position: center 62%;
 }
 
 .nav-menu {
