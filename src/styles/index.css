@@ -239,8 +239,12 @@ body {
 }
 
 .gallery-dialog {
+  position: fixed;
+  inset: 0;
   width: min(90vw, 1400px);
   max-width: none;
+  height: max-content;
+  margin: auto;
   padding: 0;
   border: 2px solid var(--secondary-color);
   border-radius: 8px;
@@ -274,6 +278,32 @@ body {
   line-height: 1;
   cursor: pointer;
   z-index: 1;
+}
+
+.gallery-dialog-arrow {
+  position: absolute;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  transform: translateY(-50%);
+  border: 2px solid var(--secondary-color);
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.85);
+  color: var(--light-text);
+  font-size: 3.5rem;
+  line-height: 0.8;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.gallery-dialog-prev {
+  left: 16px;
+  padding-bottom: 8px;
+}
+
+.gallery-dialog-next {
+  right: 16px;
+  padding-bottom: 8px;
 }
 
 /* FAQ Section */

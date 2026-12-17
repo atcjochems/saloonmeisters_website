@@ -7,25 +7,19 @@ import icon1 from '../images/icon_1.png';
 import icon2 from '../images/icon_2.png';
 import icon3 from '../images/icon_3.png';
 import icon4 from '../images/icon_4.png';
-import screenshot1 from '../images/screenshots/saloonmeisters_promo_20261217_193506.png';
-import screenshot2 from '../images/screenshots/saloonmeisters_promo_20261217_193507.png';
-import screenshot3 from '../images/screenshots/saloonmeisters_promo_20261217_193508.png';
-import screenshot4 from '../images/screenshots/saloonmeisters_promo_20261217_193509.png';
-import screenshot5 from '../images/screenshots/saloonmeisters_promo_20261217_193532.png';
-import screenshot6 from '../images/screenshots/saloonmeisters_promo_20261217_193705.png';
-import screenshot7 from '../images/screenshots/saloonmeisters_promo_20261217_193533.png';
-import screenshot8 from '../images/screenshots/saloonmeisters_promo_20261217_193534.png';
 
-const screenshots = [
-  { src: screenshot1.src, alt: 'SaloonMeisters gameplay screenshot 1' },
-  { src: screenshot2.src, alt: 'SaloonMeisters gameplay screenshot 2' },
-  { src: screenshot3.src, alt: 'SaloonMeisters gameplay screenshot 3' },
-  { src: screenshot4.src, alt: 'SaloonMeisters gameplay screenshot 4' },
-  { src: screenshot5.src, alt: 'SaloonMeisters gameplay screenshot 5' },
-  { src: screenshot6.src, alt: 'SaloonMeisters gameplay screenshot 6' },
-  { src: screenshot7.src, alt: 'SaloonMeisters gameplay screenshot 7' },
-  { src: screenshot8.src, alt: 'SaloonMeisters gameplay screenshot 8' },
-];
+const screenshotModules = import.meta.glob('../images/screenshots/*.{png,jpg,jpeg,webp}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+const screenshots = Object.entries(screenshotModules)
+  .sort(([pathA], [pathB]) => pathA.localeCompare(pathB))
+  .map(([path, src], index) => ({
+    src: src as string,
+    alt: `SaloonMeisters gameplay screenshot ${index + 1}`,
+  }));
 ---
 
 <Layout title="SaloonMeisters">
@@ -101,7 +95,9 @@ const screenshots = [
       </div>
       <dialog class="gallery-dialog" aria-label="Gallery image">
         <button class="gallery-dialog-close" type="button" aria-label="Close zoomed image">&times;</button>
+        <button class="gallery-dialog-arrow gallery-dialog-prev" type="button" aria-label="Previous image">&lsaquo;</button>
         <img class="gallery-dialog-image" src="" alt="" />
+        <button class="gallery-dialog-arrow gallery-dialog-next" type="button" aria-label="Next image">&rsaquo;</button>
       </dialog>
     </section>
 
@@ -109,21 +105,40 @@ const screenshots = [
       const dialog = document.querySelector('.gallery-dialog');
       const dialogImage = dialog?.querySelector('.gallery-dialog-image');
       const closeButton = dialog?.querySelector('.gallery-dialog-close');
+      const previousButton = dialog?.querySelector('.gallery-dialog-prev');
+      const nextButton = dialog?.querySelector('.gallery-dialog-next');
+      const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+      let currentIndex = 0;
 
-      document.querySelectorAll('.gallery-item').forEach((item) => {
+      const showImage = (index: number) => {
+        if (!dialogImage) return;
+
+        currentIndex = (index + galleryItems.length) % galleryItems.length;
+        const image = galleryItems[currentIndex]?.querySelector('img');
+        if (!image) return;
+
+        dialogImage.src = image.currentSrc || image.src;
+        dialogImage.alt = image.alt;
+      };
+
+      galleryItems.forEach((item, index) => {
         item.addEventListener('click', () => {
-          const image = item.querySelector('img');
-          if (!dialog || !dialogImage || !image) return;
+          if (!dialog) return;
 
-          dialogImage.src = image.currentSrc || image.src;
-          dialogImage.alt = image.alt;
+          showImage(index);
           dialog.showModal();
         });
       });
 
       closeButton?.addEventListener('click', () => dialog?.close());
+      previousButton?.addEventListener('click', () => showImage(currentIndex - 1));
+      nextButton?.addEventListener('click', () => showImage(currentIndex + 1));
       dialog?.addEventListener('click', (event) => {
         if (event.target === dialog) dialog.close();
+      });
+      dialog?.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') showImage(currentIndex - 1);
+        if (event.key === 'ArrowRight') showImage(currentIndex + 1);
       });
     </script>
 
