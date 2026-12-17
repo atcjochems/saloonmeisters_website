@@ -21,7 +21,7 @@ body {
 
 /* Navigation */
 .navbar {
-  background-color: rgba(0, 0, 0, 0.9);
+  background-color: rgba(0, 0, 0, 0.88);
   padding: 1rem 0;
   position: sticky;
   top: 0;
@@ -39,10 +39,17 @@ body {
 }
 
 .logo {
-  font-size: 1.8rem;
-  font-weight: bold;
-  color: var(--accent-color);
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.logo img {
+  display: block;
+  width: 140px;
+  height: 56px;
+  object-fit: cover;
+  object-position: center 57%;
 }
 
 .nav-menu {
@@ -63,34 +70,39 @@ body {
 
 /* Hero Section */
 .hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  position: relative;
+  display: flex;
   align-items: center;
+  justify-content: center;
   padding: 4rem 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  min-height: 60vh;
+  min-height: 70vh;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)),
+    var(--hero-background);
+  background-position: center;
+  background-size: cover;
 }
 
-.hero-content h1 {
-  font-size: 3.5rem;
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 700px;
+  text-align: center;
+  z-index: 1;
+}
+
+.hero-logo {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
   margin-bottom: 1rem;
-  color: var(--accent-color);
-  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
-  line-height: 1.2;
-}
-
-.tagline {
-  font-size: 1.3rem;
-  margin-bottom: 2rem;
-  color: #ccc;
 }
 
 .hero-buttons {
   display: flex;
   gap: 1rem;
-  margin-bottom: 2rem;
 }
 
 .btn {
@@ -128,26 +140,6 @@ body {
 .btn-large {
   padding: 1rem 2.5rem;
   font-size: 1.1rem;
-}
-
-.hero-image {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.placeholder-image {
-  background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  color: var(--light-text);
-  border-radius: 8px;
-  border: 3px solid var(--primary-color);
 }
 
 /* Features Section */
@@ -243,6 +235,51 @@ body {
   color: var(--light-text);
 }
 
+/* FAQ Section */
+.faq {
+  padding: 4rem 2rem;
+  background-color: #252525;
+}
+
+.faq h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: var(--accent-color);
+}
+
+.faq-list {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  padding: 1.5rem 2rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-left: 4px solid var(--primary-color);
+  border-radius: 8px;
+}
+
+.faq-item h3 {
+  margin-bottom: 0.75rem;
+  color: var(--accent-color);
+  font-size: 1.2rem;
+}
+
+.faq-item p {
+  color: #ccc;
+}
+
+.faq-item p + p {
+  margin-top: 0.75rem;
+}
+
+.faq-item a {
+  color: var(--primary-color);
+}
+
 /* CTA Section */
 .cta {
   padding: 4rem 2rem;
@@ -307,17 +344,8 @@ footer {
 /* Responsive Design */
 @media (max-width: 768px) {
   .hero {
-    grid-template-columns: 1fr;
     padding: 2rem 1rem;
-    min-height: auto;
-  }
-
-  .hero-content h1 {
-    font-size: 2.5rem;
-  }
-
-  .tagline {
-    font-size: 1rem;
+    min-height: 60vh;
   }
 
   .hero-buttons {
@@ -340,6 +368,7 @@ footer {
 
   .features h2,
   .gallery h2,
+  .faq h2,
   .cta h2 {
     font-size: 2rem;
   }

@@ -1,16 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import logo from '../images/Logo.png';
+import logoBig from '../images/Logo big.png';
+import saloonArt from '../images/Saloon Art.jpeg';
 ---
 
 <Layout title="SaloonMeisters">
   <header>
     <nav class="navbar">
       <div class="nav-container">
-        <div class="logo">SaloonMeisters</div>
+        <a class="logo" href="/" aria-label="SaloonMeisters home">
+          <img src={logo.src} alt="SaloonMeisters" />
+        </a>
         <ul class="nav-menu">
           <li><a href="/">Home</a></li>
           <li><a href="/#features">Features</a></li>
           <li><a href="/#gallery">Gallery</a></li>
+          <li><a href="/#faq">FAQ</a></li>
         </ul>
       </div>
     </nav>
@@ -18,17 +24,13 @@ import Layout from '../layouts/Layout.astro';
 
   <main>
     <!-- Hero Section -->
-    <section class="hero">
+    <section class="hero" style={`--hero-background: url("${saloonArt.src}")`}>
       <div class="hero-content">
-        <h1>SaloonMeisters</h1>
-        <p class="tagline">A wild west cooking adventure for 1-4 players!</p>
+        <img class="hero-logo" src={logoBig.src} alt="SaloonMeisters" />
         <div class="hero-buttons">
           <a href="#" class="btn btn-primary">Watch Trailer</a>
           <a href="#" class="btn btn-secondary">Learn More</a>
         </div>
-      </div>
-      <div class="hero-image">
-        <div class="placeholder-image">Game Screenshot</div>
       </div>
     </section>
 
@@ -69,6 +71,34 @@ import Layout from '../layouts/Layout.astro';
         <div class="gallery-item placeholder">Screenshot 4</div>
         <div class="gallery-item placeholder">Screenshot 5</div>
         <div class="gallery-item placeholder">Screenshot 6</div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>How is this different from other cooking games like Overcooked and Diner Bros?</h3>
+          <p>Are you kidding me? We have corgis wearing cowboy hats! In a saloon.</p>
+          <p>On a more serious note, although this game has chaotic cooking co-op as its base, it features a rich western atmosphere, cute characters, and a unique story-driven campaign. There are over 15 different anthropomorphic animal characters, and we're constantly adding more.</p>
+        </article>
+        <article class="faq-item">
+          <h3>When is it ready?</h3>
+          <p>Hard to say at this point. We're working hard on releasing a playable demo for you to take a look at.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Did you use AI to make this game?</h3>
+          <p>Yes, I'm a working dad who loves games. Although I've been working as a programmer for over 20 years, I could never make this game without help.</p>
+        </article>
+        <article class="faq-item">
+          <h3>I found a bug.</h3>
+          <p>I'm sorry. I try to playtest as much as I can with my family, but sometimes bugs appear out of nowhere. Could you drop me a line at <a href="mailto:bugreport@saloonmeisters.com">bugreport@saloonmeisters.com</a>?</p>
+          <p>This game is in ongoing development and will be for quite some time, so I'll definitely make an effort to try and fix it. Try to be as specific as you can, and ideally make it reproducible so I can find it. And screenshots. I like those.</p>
+        </article>
+        <article class="faq-item">
+          <h3>I have an idea or opinion about the game.</h3>
+          <p>Cool! I'd love to hear your thoughts. Feel free to drop me a line on social media or at <a href="mailto:info@saloonmeisters.com">info@saloonmeisters.com</a>.</p>
+        </article>
       </div>
     </section>
 
