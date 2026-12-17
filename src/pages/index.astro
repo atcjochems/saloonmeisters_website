@@ -3,6 +3,10 @@ import Layout from '../layouts/Layout.astro';
 import logo from '../images/Logo.png';
 import logoBig from '../images/Logo big.png';
 import saloonArt from '../images/Saloon Art.jpeg';
+import icon1 from '../images/icon_1.png';
+import icon2 from '../images/icon_2.png';
+import icon3 from '../images/icon_3.png';
+import icon4 from '../images/icon_4.png';
 ---
 
 <Layout title="SaloonMeisters">
@@ -39,22 +43,22 @@ import saloonArt from '../images/Saloon Art.jpeg';
       <h2>Features</h2>
       <div class="features-grid">
         <div class="feature-card">
-          <div class="feature-icon">🤠</div>
+          <img class="feature-icon" src={icon1.src} alt="" aria-hidden="true" />
           <h3>Wild West Mayhem</h3>
           <p>Experience chaotic cooking in authentic saloon settings across the frontier!</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">👥</div>
+          <img class="feature-icon" src={icon2.src} alt="" aria-hidden="true" />
           <h3>Co-op Gameplay</h3>
           <p>Play solo or team up with up to 3 friends in couch co-op action!</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">🍖</div>
+          <img class="feature-icon" src={icon3.src} alt="" aria-hidden="true" />
           <h3>Delicious Recipes</h3>
           <p>Master wild west recipes and upgrades to become the best saloon keeper!</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">⭐</div>
+          <img class="feature-icon" src={icon4.src} alt="" aria-hidden="true" />
           <h3>Progressive Gameplay</h3>
           <p>Unlock new recipes, equipment, and locations as you serve satisfied customers!</p>
         </div>
